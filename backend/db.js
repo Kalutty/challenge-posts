@@ -8,6 +8,7 @@ const pool = new Pool({
   database: process.env.DB_NAME || 'posts_db',
 });
 
+// Crea la tabla 'posts'
 async function initDb() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS posts (

@@ -1,7 +1,9 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit';
 
+// Toma la URL de la API desde las variables de entorno de Vite
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:4000';
 
+// Thunk asíncrono: obtiene todos los posts desde GET /posts
 export const fetchPosts = createAsyncThunk('posts/fetchPosts', async (_, { rejectWithValue }) => {
   try {
     const response = await fetch(`${API_URL}/posts`);
@@ -14,6 +16,7 @@ export const fetchPosts = createAsyncThunk('posts/fetchPosts', async (_, { rejec
   }
 });
 
+// Thunk asíncrono: crea un post enviando JSON en camelCase a POST /posts
 export const createPost = createAsyncThunk(
   'posts/createPost',
   async (postPayload, { rejectWithValue }) => {
@@ -34,6 +37,7 @@ export const createPost = createAsyncThunk(
   }
 );
 
+// Thunk asíncrono: elimina un post por id vía DELETE /posts/:id
 export const deletePost = createAsyncThunk('posts/deletePost', async (postId, { rejectWithValue }) => {
   try {
     const response = await fetch(`${API_URL}/posts/${postId}`, {

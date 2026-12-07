@@ -70,6 +70,7 @@ app.delete('/posts/:id', async (req, res) => {
   }
 });
 
+// Inicializa la tabla en la BD y luego levanta el servidor HTTP
 initDb()
   .then(() => {
     app.listen(port, '0.0.0.0', () => {
